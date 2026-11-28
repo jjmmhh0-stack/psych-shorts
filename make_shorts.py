@@ -10,7 +10,7 @@ HOOK = clean_str(os.environ.get("SHORTS_HOOK", "상대의 이 행동, 나를 좋
 P1 = clean_str(os.environ.get("SHORTS_P1", "1. 대화할 때 발끝과 상체가 나를 향한다"))
 P2 = clean_str(os.environ.get("SHORTS_P2", "2. 무의식적으로 내 행동을 따라한다"))
 P3 = clean_str(os.environ.get("SHORTS_P3", "3. 사소한 기억을 꺼내어 계속 질문한다"))
-OUTRO = clean_str(os.environ.get("SHORTS_OUTRO", "몸은 거짓말을 못 합니다, 눈여겨보세요"))
+OUTRO = "몸은 거짓말을 못 합니다. 당신 주변에도 이런 사람이 있나요?"
 
 VOICE_KO = "ko-KR-InJoonNeural"
 
@@ -42,8 +42,8 @@ def split_2lines(text, max_chars=16):
             current = w
             if len(lines) >= 2: break
     if current and len(lines) < 2: lines.append(current)
-    line1 = clean_str(lines[0]) if len(lines) > 0 else ""
-    line2 = clean_str(lines[1]) if len(lines) > 1 else ""
+    line1 = clean_str(lines) if len(lines) > 0 else ""
+    line2 = clean_str(lines) if len(lines) > 1 else ""
     return line1, line2
 
 def write_line(filename, text):
