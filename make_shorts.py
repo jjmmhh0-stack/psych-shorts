@@ -84,7 +84,8 @@ async def main():
     p1_1, p1_2 = split_2lines(P1, 16)
     p2_1, p2_2 = split_2lines(P2, 16)
     p3_1, p3_2 = split_2lines(P3, 16)
-    o1, o2 = split_2lines(OUTRO, 16)
+    o1 = "몸은 거짓말을 못 합니다."
+    o2 = "당신 주변에도 이런 사람이 있나요?"
 
     for fn, txt in [("h1.txt", h1), ("h2.txt", h2), ("p1_1.txt", p1_1), ("p1_2.txt", p1_2), ("p2_1.txt", p2_1), ("p2_2.txt", p2_2), ("p3_1.txt", p3_1), ("p3_2.txt", p3_2), ("o1.txt", o1), ("o2.txt", o2)]:
         write_line(fn, txt)
