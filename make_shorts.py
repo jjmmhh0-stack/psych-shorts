@@ -6,11 +6,11 @@ def clean_str(val):
     return re.sub(r'[\r\n\t\x00-\x1f\x7f]', '', str(val)).strip()
 
 TITLE = clean_str(os.environ.get("SHORTS_TITLE", "심리학 팩트 #Shorts"))
-HOOK = clean_str(os.environ.get("SHORTS_HOOK", "사람들이 당신을 만만하게 볼 때 하는 행동 3가지"))
-P1 = clean_str(os.environ.get("SHORTS_P1", "1. 사소한 일에도 습관적으로 먼저 사과한다"))
-P2 = clean_str(os.environ.get("SHORTS_P2", "2. 거절할 때 구구절절 긴 변명을 늘어놓는다"))
-P3 = clean_str(os.environ.get("SHORTS_P3", "3. 상대방의 무례한 농담에도 억지로 웃어넘긴다"))
-OUTRO = clean_str(os.environ.get("SHORTS_OUTRO", "하나만 고쳐도 주변 태도가 달라집니다"))
+HOOK = clean_str(os.environ.get("SHORTS_HOOK", "상대의 이 행동, 나를 좋아하는 걸까요?"))
+P1 = clean_str(os.environ.get("SHORTS_P1", "1. 대화할 때 발끝과 상체가 나를 향한다"))
+P2 = clean_str(os.environ.get("SHORTS_P2", "2. 무의식적으로 내 행동을 따라한다"))
+P3 = clean_str(os.environ.get("SHORTS_P3", "3. 사소한 기억을 꺼내어 계속 질문한다"))
+OUTRO = clean_str(os.environ.get("SHORTS_OUTRO", "몸은 거짓말을 못 합니다, 눈여겨보세요"))
 
 VOICE_KO = "ko-KR-SunHiNeural"
 
@@ -23,7 +23,15 @@ def get_duration(filename):
     cmd = ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", filename]
     return float(subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT).stdout)
 
-def split_2lines(text, max_chars=15):
+def split_hook_lines(text):
+    clean = " ".join(clean_str(text).split())
+    if "," in clean:
+        left, right = clean.split(",", 1)
+        if len(left.strip()) <= 15 and len(right.strip()) <= 16:
+            return f"{left.strip()},", right.strip()
+    return split_2lines(clean, 15)
+
+def split_2lines(text, max_chars=16):
     clean = " ".join(clean_str(text).split())
     words, lines, current = clean.split(" "), [], ""
     for w in words:
@@ -34,8 +42,8 @@ def split_2lines(text, max_chars=15):
             current = w
             if len(lines) >= 2: break
     if current and len(lines) < 2: lines.append(current)
-    line1 = clean_str(lines[0]) if len(lines) > 0 else ""
-    line2 = clean_str(lines[1]) if len(lines) > 1 else ""
+    line1 = clean_str(lines) if len(lines) > 0 else ""
+    line2 = clean_str(lines) if len(lines) > 1 else ""
     return line1, line2
 
 def write_line(filename, text):
@@ -72,7 +80,7 @@ async def main():
 
     font_ko = "/usr/share/fonts/truetype/nanum/NanumGothicBold.ttf"
 
-    h1, h2 = split_2lines(HOOK, 14)
+    h1, h2 = split_hook_lines(HOOK)
     p1_1, p1_2 = split_2lines(P1, 16)
     p2_1, p2_2 = split_2lines(P2, 16)
     p3_1, p3_2 = split_2lines(P3, 16)
@@ -82,8 +90,8 @@ async def main():
         write_line(fn, txt)
 
     vf = (
-        f"drawtext=fontfile={font_ko}:textfile=h1.txt:fontcolor=#FFD600:fontsize=64:borderw=7:bordercolor=black:x=(w-text_w)/2:y=200,"
-        f"drawtext=fontfile={font_ko}:textfile=h2.txt:fontcolor=#FFD600:fontsize=64:borderw=7:bordercolor=black:x=(w-text_w)/2:y=282,"
+        f"drawtext=fontfile={font_ko}:textfile=h1.txt:fontcolor=#FFD600:fontsize=62:borderw=7:bordercolor=black:x=(w-text_w)/2:y=200,"
+        f"drawtext=fontfile={font_ko}:textfile=h2.txt:fontcolor=#FFD600:fontsize=62:borderw=7:bordercolor=black:x=(w-text_w)/2:y=282,"
         f"drawtext=fontfile={font_ko}:textfile=p1_1.txt:fontcolor=white:fontsize=54:borderw=6:bordercolor=black:x=(w-text_w)/2:y=480:enable='gte(t,{t1})',"
         f"drawtext=fontfile={font_ko}:textfile=p1_2.txt:fontcolor=white:fontsize=54:borderw=6:bordercolor=black:x=(w-text_w)/2:y=550:enable='gte(t,{t1})',"
         f"drawtext=fontfile={font_ko}:textfile=p2_1.txt:fontcolor=#80D8FF:fontsize=54:borderw=6:bordercolor=black:x=(w-text_w)/2:y=720:enable='gte(t,{t2})',"
