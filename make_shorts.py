@@ -42,8 +42,8 @@ def split_2lines(text, max_chars=16):
             current = w
             if len(lines) >= 2: break
     if current and len(lines) < 2: lines.append(current)
-    line1 = clean_str(lines) if len(lines) > 0 else ""
-    line2 = clean_str(lines) if len(lines) > 1 else ""
+    line1 = clean_str(lines[0]) if len(lines) > 0 else ""
+    line2 = clean_str(lines[1]) if len(lines) > 1 else ""
     return line1, line2
 
 def write_line(filename, text):
