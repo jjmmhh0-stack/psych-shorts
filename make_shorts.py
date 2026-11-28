@@ -12,7 +12,7 @@ P2 = clean_str(os.environ.get("SHORTS_P2", "2. 무의식적으로 내 행동을 
 P3 = clean_str(os.environ.get("SHORTS_P3", "3. 사소한 기억을 꺼내어 계속 질문한다"))
 OUTRO = clean_str(os.environ.get("SHORTS_OUTRO", "몸은 거짓말을 못 합니다, 눈여겨보세요"))
 
-VOICE_KO = "ko-KR-SunHiNeural"
+VOICE_KO = "ko-KR-InJoonNeural"
 
 async def generate_tts(text, voice, raw_file, final_file, rate="+14%", end_pad=0.15):
     await edge_tts.Communicate(text, voice, rate=rate, volume="+12%").save(raw_file)
